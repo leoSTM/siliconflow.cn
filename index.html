@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="轨迹流动邀请码 WyGPLvuc，打开邀请链接或扫描二维码加入。">
+    <meta property="og:title" content="轨迹流动邀请">
+    <meta property="og:description" content="邀请码 WyGPLvuc">
+    <meta property="og:image" content="assets/share_sf-WyGPLvuc.png">
+    <title>轨迹流动邀请</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="copy-panel reveal">
+          <p class="eyebrow">SiliconFlow Invitation</p>
+          <h1 id="page-title">轨迹流动邀请</h1>
+          <p class="lede">使用邀请码加入，或直接打开邀请链接完成注册。</p>
+
+          <div class="invite-code" aria-label="邀请码">
+            <span>邀请码</span>
+            <strong id="inviteCode">WyGPLvuc</strong>
+          </div>
+
+          <div class="actions" aria-label="邀请操作">
+            <a class="button primary" href="https://cloud.siliconflow.cn/i/WyGPLvuc" target="_blank" rel="noopener">
+              <span>打开邀请链接</span>
+              <span class="button-mark" aria-hidden="true">↗</span>
+            </a>
+            <button class="button secondary" type="button" id="copyButton">
+              <span>复制邀请码</span>
+              <span class="button-mark" aria-hidden="true">⌁</span>
+            </button>
+          </div>
+
+          <p class="status" id="copyStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="qr-shell reveal delay">
+          <div class="qr-card">
+            <div class="qr-frame">
+              <img src="assets/share_sf-WyGPLvuc.png" alt="轨迹流动邀请二维码">
+            </div>
+            <div class="qr-meta">
+              <span>扫码加入</span>
+              <a href="https://cloud.siliconflow.cn/i/WyGPLvuc" target="_blank" rel="noopener">cloud.siliconflow.cn/i/WyGPLvuc</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const copyButton = document.querySelector("#copyButton");
+      const copyStatus = document.querySelector("#copyStatus");
+      const inviteCode = document.querySelector("#inviteCode").textContent.trim();
+
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(inviteCode);
+          copyStatus.textContent = "已复制邀请码 WyGPLvuc";
+        } catch (error) {
+          copyStatus.textContent = "复制失败，请手动选中邀请码。";
+        }
+      });
+    </script>
+  </body>
+</html>
